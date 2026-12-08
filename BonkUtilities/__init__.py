@@ -469,15 +469,19 @@ def resurrectPlayer(obj: UObject, __args: WrappedStruct, __ret: any, __func: Bou
 
 @hook(hook_func="WillowGame.WillowPlayerController:SpawningProcessComplete", hook_type=Type.POST)
 def finishedSpawning(obj: UObject, __args: WrappedStruct, __ret: any, __func: BoundFunction) -> None:
-    get_pc().PlayerClass.FOV = FOV.value
-    get_pc().SetFOV(get_pc().PlayerClass.FOV)
     get_pc().ClientSetProfileLoaded()
     ENGINE.MaxSmoothedFrameRate = DesiredFPS.value
     ENGINE.MinSmoothedFrameRate = DesiredFPS.value
-    for point in unrealsdk.find_object("InterpTrackFloatProp", "weap_camera_animations.Melee.melee_lilith:InterpGroup_3.InterpTrackFloatProp_0").FloatTrack.Points:
-        point.OutVal = FOV.value
-    for point in unrealsdk.find_object("InterpTrackFloatProp", "weap_camera_animations.Melee.melee_mordacai:InterpGroup_2.InterpTrackFloatProp_0").FloatTrack.Points:
-        point.OutVal = FOV.value
+    if Game.get_current() == Game.BL1:
+        get_pc().PlayerClass.FOV = FOV.value
+        get_pc().SetFOV(get_pc().PlayerClass.FOV)
+        for point in unrealsdk.find_object("InterpTrackFloatProp", "weap_camera_animations.Melee.melee_lilith:InterpGroup_3.InterpTrackFloatProp_0").FloatTrack.Points:
+            point.OutVal = FOV.value
+        for point in unrealsdk.find_object("InterpTrackFloatProp", "weap_camera_animations.Melee.melee_mordacai:InterpGroup_2.InterpTrackFloatProp_0").FloatTrack.Points:
+            point.OutVal = FOV.value
+    elif Game.get_current() == Game.BL1E:
+        for point in unrealsdk.find_object("InterpTrackFloatProp", "weap_camera_animations.Melee.melee_lilith:InterpGroup_3.InterpTrackFloatProp_0").FloatTrack.Points:
+            point.OutVal = 70.0 # thanks enhanced
     if get_pc().CheatManager == None:
         get_pc().CheatManager = unrealsdk.construct_object("WillowGame.WillowCheatManager", get_pc())
 
@@ -837,6 +841,6 @@ def Enable() -> None:
     return None
 
 if Game.get_current() == Game.BL1E:
-    build_mod(on_enable=Enable, options=[FOV, DesiredFPS, MsgDisplayTime, UseHLQNoclip, NoclipSpeed, PearlDetector, EridianDetector, EridianDetectorOptions, HybridDetector, AllowNemvader, MoreHybridsSupport, KnoxxComDetector, CustomItemDetector, DetectorDetector, DetectorVolumes, MapforTravel, CrawTracker, HoldFFSpeed, DisableBlueTunnel, DisableIdleCallouts, LogAwesomeLevels, TrackLanceChests, AutoPickup, ShootableChests, DisableQuitToDesktop, TimeOfDayOptions])
+    build_mod(on_enable=Enable, options=[DesiredFPS, MsgDisplayTime, UseHLQNoclip, NoclipSpeed, PearlDetector, EridianDetector, EridianDetectorOptions, HybridDetector, AllowNemvader, MoreHybridsSupport, KnoxxComDetector, CustomItemDetector, DetectorDetector, DetectorVolumes, MapforTravel, CrawTracker, HoldFFSpeed, DisableBlueTunnel, DisableIdleCallouts, LogAwesomeLevels, TrackLanceChests, AutoPickup, ShootableChests, DisableQuitToDesktop, TimeOfDayOptions])
 else:
     build_mod(on_enable=Enable, options=[FOV, DesiredFPS, MsgDisplayTime, UseHLQNoclip, NoclipSpeed, PearlDetector, EridianDetector, EridianDetectorOptions, HybridDetector, AllowNemvader, MoreHybridsSupport, KnoxxComDetector, CustomItemDetector, DetectorDetector, DetectorVolumes, MapforTravel, CrawTracker, HoldFFSpeed, DisableBlueTunnel, DisableIdleCallouts, LogAwesomeLevels, TrackLanceChests, AutoPickup, ShootableChests, TimeOfDayOptions])
